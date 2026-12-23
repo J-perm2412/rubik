@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { Box, Wand2, Layers, Timer } from 'lucide-react';
+import { Box, Wand2, Layers, Timer, Grid2x2 } from 'lucide-react';
 import { SolverTab } from './components/SolverTab';
 import { AlgorithmsTab } from './components/AlgorithmsTab';
 import { SpeedcubeTab } from './components/SpeedcubeTab';
+import { Cube4x4Tab } from './components/Cube4x4Tab';
 
-type TabId = 'solver' | 'algorithms' | 'speedcube';
+type TabId = 'solver' | 'algorithms' | 'speedcube' | 'cube4x4';
 
 const TABS: { id: TabId; label: string; sub: string; icon: React.FC<{ className?: string }> }[] = [
   { id: 'solver', label: 'Giải Rubik 3D', sub: 'Nhập màu • Giải từng bước', icon: Wand2 },
   { id: 'algorithms', label: 'Phương pháp & Công thức', sub: 'F2L • OLL • PLL • Roux • ZZ', icon: Layers },
   { id: 'speedcube', label: 'Luyện tốc độ & Phân tích', sub: 'Timer WCA • Cross tối ưu • TPS', icon: Timer },
+  { id: 'cube4x4', label: 'Rubik 4×4', sub: 'Reduction • Yau • Parity 3D', icon: Grid2x2 },
 ];
 
 export default function App() {
@@ -28,7 +30,7 @@ export default function App() {
               <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-2">
                 CubeLab 3D
                 <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                  3×3 Edition
+                  3×3 &amp; 4×4
                 </span>
               </h1>
               <p className="text-xs text-slate-400">
@@ -68,6 +70,7 @@ export default function App() {
         {activeTab === 'solver' && <SolverTab />}
         {activeTab === 'algorithms' && <AlgorithmsTab />}
         {activeTab === 'speedcube' && <SpeedcubeTab />}
+        {activeTab === 'cube4x4' && <Cube4x4Tab />}
       </main>
     </div>
   );
